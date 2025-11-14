@@ -1,125 +1,134 @@
-# Pet-Friendly Housing Finder - Design Guidelines
+# Waste Management App - Design Guidelines
 
 ## Design Approach
 
-**Reference-Based Strategy**: Drawing inspiration from Airbnb's property showcase, Zillow's search functionality, and Rover's pet-friendly interface to create a warm, trust-building experience for pet owners seeking housing.
+**Design System Strategy**: Material Design 3 foundation, optimized for civic utility and mobile-first usage. Prioritizes clarity, accessibility, and efficient task completion for diverse user base (commuters, citizens, municipal workers).
 
-**Core Principle**: Balance professional real estate presentation with approachable, pet-friendly warmth.
+**Core Principle**: Make environmental action effortless through intuitive interfaces and immediate feedback.
 
 ## Layout System
 
-**Spacing Units**: Use Tailwind spacing of 2, 4, 6, 8, 12, 16, 20, and 24 as primary rhythm. Container max-width of `max-w-7xl` for main content, `max-w-4xl` for forms.
+**Spacing Units**: Tailwind spacing of 2, 4, 6, 8, 12, 16, and 20 for consistent rhythm. Container max-width of `max-w-6xl` for content areas, `max-w-2xl` for forms and single-column layouts.
 
 **Grid Strategy**:
-- Property listings: 3-column grid (lg:grid-cols-3 md:grid-cols-2 grid-cols-1)
-- Search filters: 4-column layout for desktop, stack on mobile
-- Feature highlights: 2-column split for text + image pairings
+- Educational cards: 3-column grid (lg:grid-cols-3 md:grid-cols-2)
+- Facility listings: Single column with map integration
+- Dashboard stats: 4-column for desktop, 2-column for mobile
+- Waste categories: 2-column split for visual learning
 
 ## Typography Hierarchy
 
 **Font Stack**: 
-- Primary: Inter or DM Sans (modern, friendly sans-serif)
-- Accent: Outfit or Plus Jakarta Sans for headings
+- Primary: Roboto or Inter (excellent legibility, accessibility-tested)
+- Monospace: Roboto Mono for tracking numbers and codes
 
 **Scale**:
-- H1 (Hero): text-5xl lg:text-6xl, font-bold
-- H2 (Sections): text-3xl lg:text-4xl, font-semibold
-- H3 (Card titles): text-xl, font-semibold
-- Body: text-base, font-normal
+- H1 (Hero/Page): text-4xl lg:text-5xl, font-bold
+- H2 (Sections): text-2xl lg:text-3xl, font-semibold
+- H3 (Cards/Modules): text-lg lg:text-xl, font-semibold
+- Body: text-base, line-height relaxed
 - Small (Meta): text-sm, font-medium
-- Tiny (Labels): text-xs, uppercase tracking-wide
+- Captions: text-xs, text-gray-600
 
 ## Core Components
 
 ### Navigation
-Top navigation bar with logo left, search bar center (on desktop), and user profile/menu right. Sticky on scroll with subtle shadow. Include "List Your Property" CTA button.
+Bottom navigation bar for mobile (5 icons: Home, Report, Track, Learn, Profile). Desktop: top nav with logo left, main actions center, profile right. Floating action button (FAB) for quick waste reporting, positioned bottom-right with backdrop-blur.
 
 ### Hero Section
-Full-width hero (h-[600px]) featuring a warm, lifestyle image of happy pet owner in their home or outdoor space with pet. Overlay with centered search module containing:
-- Location input with autocomplete
-- Pet type selector (dog/cat/other with icons)
-- Price range slider
-- Primary "Search Properties" button with blurred backdrop
+Full-width hero (h-[500px]) featuring environmental lifestyle photography - person sorting waste correctly with clear bins in clean urban setting, morning light. Overlay with centered quick-action module (backdrop-blur-md):
+- "Report Waste" button (primary, large)
+- "Find Facility" button (secondary)
+- "Track Collection" button (tertiary)
+All buttons implement standard hover states, no special interactions on hero.
 
-### Pet Profile Module
-Multi-step card interface (max-w-2xl centered):
-- Step 1: Pet type selection with large icon buttons
-- Step 2: Pet details (breed, size, weight) with dropdown selectors
-- Step 3: Special needs checkboxes (yard required, multiple pets, etc.)
-- Progress indicator at top, "Continue" button bottom-right
+### Waste Segregation Education Module
+Interactive learning cards (rounded-xl, shadow-lg) in 3-column grid:
+- Large icon representing category (recyclable, compost, hazardous, general)
+- Category name + brief description
+- Expandable "Learn More" revealing accepted items list
+- Visual examples grid (3x3 thumbnail grid of common items)
 
-### Property Cards
-Elevated cards (rounded-2xl, shadow-md) with:
-- Property image carousel (aspect-video, rounded-t-2xl)
-- Pet deposit badge (absolute top-right on image)
-- Title + location (truncate text)
-- Key details row: beds, baths, sqft
-- Pet amenities row: icon badges (dog park, pet wash, no breed restrictions)
-- Price (large, bold) + "View Details" link
+### Facility Locator Interface
+Split-screen layout:
+- Left (w-full lg:w-1/3): Scrollable facility list with cards showing name, distance, operating hours, accepted waste types
+- Right (w-full lg:w-2/3): Interactive map with color-coded markers
+- Floating search bar overlaying map with location autocomplete
+- Filter chips for waste type, open now, distance radius
 
-### Filter Sidebar
-Fixed left sidebar (desktop) or slide-in drawer (mobile) at w-80 containing:
-- Price range slider with inputs
-- Location radius selector
-- Pet policy filters (checkboxes): breed restrictions, weight limits, deposit range
-- Amenity checkboxes: yard, dog park, pet wash station, nearby trails
-- "Apply Filters" sticky button at bottom
+### Waste Reporting Form
+Multi-step card (max-w-2xl, centered) with progress stepper:
+- Step 1: Photo upload (camera or gallery, 3 image slots with previews)
+- Step 2: Waste category selection (large icon buttons in 2-column grid)
+- Step 3: Location pin (map interface with draggable marker)
+- Step 4: Optional description (textarea)
+- Step 5: Confirmation screen with report number
+Success animation upon submission.
 
-### AI Recommendations Section
-Highlighted container (rounded-3xl, gradient border) with:
-- "Matches for [Pet Name]" heading with sparkle icon
-- 2-column grid showing top 4 recommendations
-- Each card includes AI insight badge ("Great backyard for active dogs")
-- "See All Recommendations" link
+### Real-Time Collection Tracker
+Map-based interface showing:
+- Collection vehicle live position (animated truck icon)
+- Planned route polyline
+- User's location marker
+- ETA countdown timer (large, prominent)
+- Status updates timeline (left sidebar on desktop, bottom sheet on mobile)
 
-### Property Detail View
-Hero image gallery (masonry grid of 5 images, main image large left, 4 smaller right)
-Two-column layout below:
-- Left (2/3 width): Description, amenities grid, pet policies, neighborhood info
-- Right (1/3 width): Sticky booking/inquiry card with contact form
+### Dashboard Cards
+Elevated cards (rounded-2xl, border) displaying:
+- Personal impact stats: Items recycled, CO2 saved, badges earned
+- Upcoming collections: Calendar view with time remaining
+- Recent reports: Status badges (pending, resolved, verified)
+- Community leaderboard: Top contributors with rankings
 
-### Amenity Badges
-Pill-shaped badges (rounded-full, px-4 py-2) with icons from Heroicons:
-- Green check icons for included amenities
-- Icon + text combinations
-- Group in flex wrap container
+### Educational Content Sections
+Two-column alternating layouts (image left/right):
+- Do's and Don'ts comparison with checkmark/cross icons
+- Step-by-step guides with numbered circles
+- Impact statistics in large, bold numbers with context
+- Video tutorials with play button overlays
 
-### Trust Indicators
-Include throughout:
-- Verified landlord badges
-- Pet owner reviews with 5-star ratings
-- "Recently updated" timestamps
-- "X pet owners viewed" social proof
+### Status Indicators
+Color-coded badges (rounded-full, px-3 py-1):
+- Green: Verified/Resolved
+- Yellow: In Progress
+- Red: Urgent/Hazardous
+- Blue: Scheduled
+Icon + text combinations, use Material Icons.
 
 ## Images
 
-**Hero Section**: Lifestyle photo showing diverse pet owner with their pet in a welcoming home environment (golden hour lighting, warm tones). Image should convey comfort and belonging.
+**Hero**: Environmental hero showing diverse individual properly sorting waste in clean, modern setting - bright natural lighting, urban/suburban context. Image should inspire action and show correct behavior.
 
-**Property Cards**: High-quality exterior/interior shots prioritizing outdoor spaces like yards, balconies, nearby parks. Include subtle pet-related elements when possible (dog bowl, cat tree visible).
+**Educational Sections**: High-quality product photography of waste items categorized correctly - clean backgrounds, clear lighting. Include infographic-style comparison images (before/after proper disposal).
 
-**Feature Section**: Alternating image-text pairs showing amenities - dog park action shots, pet washing stations, spacious yards.
+**Success States**: Celebratory illustrations or photos showing clean environments, happy communities, thriving green spaces.
 
-**Testimonials**: Circular profile photos of pet owners with their pets (authentic, candid shots).
+**Facility Photos**: Clean, well-maintained recycling centers and collection points to build trust.
 
 ## Interaction Patterns
 
-**Buttons**: Primary buttons with rounded-lg, px-6 py-3, font-semibold. Glass-morphism style for buttons on images (backdrop-blur-md).
+**Primary Actions**: Large rounded-lg buttons (px-8 py-4) with clear labels. FAB for instant reporting uses rounded-full with icon only.
 
-**Cards**: Hover lift effect (translate-y-1, shadow-lg transition)
+**Maps**: Interactive with standard pinch-zoom, tap markers for details popup, current location button in corner.
 
-**Form Inputs**: Rounded-xl, border focus states, helper text below in muted style
+**Cards**: Subtle elevation with hover translate (hover:-translate-y-1, shadow-xl transition).
 
-**Icons**: Use Heroicons outline style throughout, size-6 for standard, size-8 for featured
+**Forms**: Rounded-xl inputs with icon prefixes, clear validation states, helper text positioned below.
 
-## Page Sections (Marketing/Landing)
+**Icons**: Material Icons throughout, size-6 standard, size-8 for featured actions, size-10 for category selectors.
 
-1. **Hero** with search (h-[600px])
-2. **How It Works** (3-column icon + text grid, py-20)
-3. **Featured Properties** (carousel or grid of 6, py-16)
-4. **AI Recommendations Preview** (gradient container, py-24)
-5. **Amenities Showcase** (2-column image-text alternating, py-20 each)
-6. **Testimonials** (3-column grid with pet owner photos, py-20)
-7. **CTA Section** ("Start Your Search" large button, centered, py-24)
-8. **Footer** with newsletter signup, quick links, social media icons
+**Loading States**: Skeleton screens for lists, spinner for form submissions, animated truck icon for tracking.
 
-**Vertical Rhythm**: Consistent py-16 to py-24 for desktop sections, py-12 for mobile.
+## Page Sections (Landing/Marketing)
+
+1. **Hero** with quick actions (h-[500px])
+2. **Impact Statistics** (4-column stat grid, py-16)
+3. **How It Works** (3-step process with icons, py-20)
+4. **Segregation Guide** (interactive category explorer, py-24)
+5. **Features Showcase** (alternating image-text, reporting/tracking/learning features, py-20 each)
+6. **Community Impact** (testimonials + map of active users, py-20)
+7. **Mobile App Preview** (phone mockup screenshots in grid, py-24)
+8. **Call to Action** ("Download App" + "Report Online" buttons, py-20)
+9. **Footer** with quick links, municipal contact, social media, language selector
+
+**Vertical Rhythm**: py-16 to py-24 for desktop, py-12 for mobile. Maintain breathing room around interactive elements.
